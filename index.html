@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="loading">
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <a href="/" class="sidebar-header">
+                <div class="sidebar-logo">N</div>
+                <h2 class="sidebar-title">Nexus</h2>
+            </a>
+            <!-- Mobile search -->
+            <div class="sidebar-search mobile-only">
+                <i class="fas fa-search"></i>
+                <input type="text" class="sidebar-search-input" placeholder="Search..." id="mobileSearchInput">
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span class="nav-text">Analytics</span>
+                </button>
+                <button class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-text">Users</span>
+                </button>
+                <button class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="nav-text">Orders</span>
+                </button>
+                <button class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span class="nav-text">Settings</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-container desktop-only">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search..." id="searchInput">
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <button class="navbar-button" id="darkModeToggle">
+                        <i class="fas fa-moon" id="darkModeIcon"></i>
+                    </button>
+
+                    <!-- Notifications -->
+                    <div class="dropdown" id="notificationDropdown">
+                        <button class="navbar-button">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <div class="dropdown-content">
+                            <div class="dropdown-item">
+                                <strong>New Order</strong><br>
+                                <small>Order #1234 has been placed</small>
+                            </div>
+                            <div class="dropdown-item">
+                                <strong>User Registered</strong><br>
+                                <small>New user john@example.com signed up</small>
+                            </div>
+                            <div class="dropdown-item">
+                                <strong>System Update</strong><br>
+                                <small>Dashboard updated to v2.1.0</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User menu -->
+                    <div class="dropdown" id="userDropdown">
+                        <button class="navbar-button">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <div class="dropdown-item">
+                                <i class="fas fa-user"></i> Profile
+                            </div>
+                            <div class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </div>
+                            <div class="dropdown-item">
+                                <i class="fas fa-question-circle"></i> Help
+                            </div>
+                            <div class="dropdown-item">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="content">
+                <div class="content-header">
+                    <h1 class="content-title">Nexus</h1>
+                    <p class="content-subtitle">Welcome back! Here's what's happening with your business today.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Revenue</span>
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #1f3a5f, #3b5b8f);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">$45,231</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+20.1% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Active Users</span>
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #1f3a5f, #3b5b8f);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">2,350</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+180.1% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Orders</span>
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #1f3a5f, #3b5b8f);">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">12,234</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+19% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Conversion Rate</span>
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #1f3a5f, #3b5b8f);">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">3.2%</div>
+                        <div class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>-2% from last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Revenue Overview</h3>
+                                <p class="chart-subtitle">Monthly revenue for the past 6 months</p>
+                            </div>
+                            <div class="chart-container loading-target">
+                                <div class="skeleton-overlay skeleton-chart">
+                                    <div class="skeleton-line skeleton-line-lg"></div>
+                                    <div class="skeleton-line"></div>
+                                    <div class="skeleton-line"></div>
+                                    <div class="skeleton-line"></div>
+                                </div>
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Traffic Sources</h3>
+                                <p class="chart-subtitle">Where your visitors come from</p>
+                            </div>
+                            <div class="chart-container loading-target">
+                                <div class="skeleton-overlay skeleton-chart">
+                                    <div class="skeleton-line skeleton-line-lg"></div>
+                                    <div class="skeleton-line"></div>
+                                    <div class="skeleton-line"></div>
+                                </div>
+                                <canvas id="trafficChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3 class="table-title">Recent Users</h3>
+                        <div class="table-actions">
+                            <div class="table-search-container">
+                                <i class="fas fa-search table-search-icon"></i>
+                                <input type="text" id="tableSearchInput" class="table-search-input" placeholder="Search users...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skeleton-table">
+                        <div class="skeleton-row">
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell short"></div>
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell short"></div>
+                        </div>
+                        <div class="skeleton-row">
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell short"></div>
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell short"></div>
+                        </div>
+                        <div class="skeleton-row">
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell short"></div>
+                            <div class="skeleton-line skeleton-cell"></div>
+                            <div class="skeleton-line skeleton-cell short"></div>
+                        </div>
+                    </div>
+                    <div class="table-container loading-target">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Role</th>
+                                    <th>Last Active</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>john@example.com</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>Admin</td>
+                                    <td>2 hours ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>jane@example.com</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>User</td>
+                                    <td>1 day ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Mike Johnson</td>
+                                    <td>mike@example.com</td>
+                                    <td><span class="status-badge status-inactive">Inactive</span></td>
+                                    <td>User</td>
+                                    <td>1 week ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Wilson</td>
+                                    <td>sarah@example.com</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>Moderator</td>
+                                    <td>3 hours ago</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
